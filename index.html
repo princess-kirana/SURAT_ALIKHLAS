@@ -75,7 +75,8 @@ const D=[
 ['Menjaga keikhlasan','','Ya Allah, luruskan niatku agar amalku hanya untuk-Mu.','Susunan sendiri, bukan hadis']];
 const fav=id=>`<button data-f="${id}">${S.fav.includes(id)?'★ Tersimpan':'☆ Favorit'}</button>`;
 const card=(x,id)=>`<div class="c">${x}${id?fav(id):''}</div>`;
-const hadis=(i)=>{const h=H[i];return card(`<h3>${h[0]}</h3>${h[2]?`<p class="ar">${h[2]}</p><small>Potongan lafaz</small>`:''}<p>${h[1]}</p><small>${h[3]}</small><span class="tag">Derajat: ${h[4]}</span> `,'h'+i)};
+const L='bukhari:5013,bukhari:7375,tirmidhi:2901,abudawud:5082,bukhari:5017,bukhari:5016,muslim:726,abudawud:1423,abudawud:1523,abudawud:1493'.split(',');
+const hadis=(i)=>{const h=H[i];return card(`<h3>${h[0]}</h3>${h[2]?`<p class="ar">${h[2]}</p><small>Potongan lafaz</small>`:''}<p>${h[1]}</p><small>${h[3]}</small><a class="btn" target="_blank" rel="noopener" data-wa href="https://sunnah.com/${L[i]}">Cek di sunnah.com</a><br><span class="tag">Derajat: ${h[4]}</span> `,'h'+i)};
 const tafsir=i=>card(`<h3>Ayat ${i+1}: ${A[i][1]}</h3><p class="ar">${A[i][0]}</p><p>${A[i][5]}</p><p><b>Pelajaran:</b> ${A[i][6]}</p><small>${TS}</small>`,'t'+i);
 const V={
 home(){const i=new Date().getDate()%4,d=S.daily[day()]||0,done=(S.done[day()]||[]).length;return `<header><img src="${LOGO}" alt="Logo"><h1>KIRANA FADHILAH AL-IKHLAS</h1>Mengenal Keutamaan dan Kandungan Surat Al-Ikhlas<div class="ar" style="text-align:center">سُورَةُ الْإِخْلَاصِ</div><svg viewBox="0 0 200 50" width="200" fill="#d4a62a" aria-hidden="true"><path d="M70 50V32Q70 16 100 8Q130 16 130 32V50ZM45 50V15l5-10 5 10v35zM145 50V15l5-10 5 10v35z"/></svg></header>
@@ -110,7 +111,7 @@ if(d.play!=null){play(d.play,+S.rep);return}
 if(d.loop!=null){play(d.loop,S.rep>1?+S.rep:3);return}
 if('stop'in d){au.pause();return}
 if('resume'in d){if(au.src)au.play().catch(()=>toast('Gagal melanjutkan'));return}
-if('wa'in d){if(!navigator.onLine){e.preventDefault();toast('WhatsApp memerlukan internet')}return}
+if('wa'in d){if(!navigator.onLine){e.preventDefault();toast('Tautan ini memerlukan internet')}return}
 if('share'in d){const u=location.href;(navigator.share?navigator.share({title:document.title,url:u}):navigator.clipboard.writeText(u).then(()=>toast('Tautan disalin'))).catch(()=>toast('Belum bisa dibagikan'));return}
 if(d.f){S.fav=S.fav.includes(d.f)?S.fav.filter(x=>x!=d.f):[...S.fav,d.f]}
 else if(d.t!=null){const n=+d.t,k=day();if(n==0){if(S.count)log('Tasbih '+S.count+' hitungan');S.count=0}else if(n>0){S.count++;S.daily[k]=(S.daily[k]||0)+1;navigator.vibrate&&navigator.vibrate(S.count==S.target?[200,100,200]:30);if(S.count==S.target){toast('Target tercapai');log('Target tasbih '+S.target+' tercapai')}}else if(S.count){S.count--;S.daily[k]=Math.max(0,(S.daily[k]||0)-1)}}
